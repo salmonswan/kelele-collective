@@ -9,6 +9,7 @@ import 'router.dart';
 import 'services/seed_service.dart';
 import 'services/sw_update_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/update_banner.dart';
 
 /// On Flutter web, the default ScrollBehavior doesn't include mouse
 /// in its drag devices, causing gesture arena conflicts where buttons
@@ -57,6 +58,20 @@ class KeleleApp extends ConsumerWidget {
       theme: KeleleTheme.lightTheme,
       scrollBehavior: kIsWeb ? _WebScrollBehavior() : null,
       routerConfig: router,
+      builder: (context, child) {
+        if (!kIsWeb) return child ?? const SizedBox.shrink();
+        return Stack(
+          children: [
+            child ?? const SizedBox.shrink(),
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SafeArea(child: UpdateBanner()),
+            ),
+          ],
+        );
+      },
     );
   }
 }
